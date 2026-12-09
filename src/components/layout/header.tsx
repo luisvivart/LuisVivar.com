@@ -20,9 +20,9 @@ import DownloadCV from '@/components/general/download-cv';
 import Typography from '@/components/general/typography';
 
 const Logo = () => (
-  <Typography variant="h3" className="font-bold">
-    {'<LV />'}
-  </Typography>
+  <span className="font-serif text-2xl leading-none text-gray-900">
+    Luis Vivar
+  </span>
 );
 
 const Header = () => {
@@ -40,8 +40,8 @@ const Header = () => {
   return (
     <header
       className={mergeClasses(
-        'sticky top-0 z-30 w-full border-b border-transparent bg-gray max-md:border-gray-100',
-        scrolled ? 'bg-gray/50 backdrop-blur-xl md:border-gray-100' : ''
+        'sticky top-0 z-30 w-full border-b border-transparent bg-gray',
+        scrolled ? 'border-gray-100 bg-gray/70 backdrop-blur-xl' : ''
       )}
     >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between p-4 md:px-8">

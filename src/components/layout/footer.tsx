@@ -1,15 +1,12 @@
-import { Copyright } from 'lucide-react';
-
 import Typography from '@/components/general/typography';
-import Link from '@/components/navigation/link';
-import { EXTERNAL_LINKS } from '@/lib/data';
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-gray-50 py-6">
-      <div className="flex items-center justify-center gap-1">
-        <Typography className="flex items-center" variant="body3">
-             <Copyright className="mr-1 inline-block h-4 w-4" /> {new Date().getFullYear()} |&nbsp; Luis Vivar
+    <footer className="w-full border-t border-gray-100 bg-gray-50">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-8 md:flex-row md:justify-between md:px-8">
+        <Typography variant="body3">© {new Date().getFullYear()} Luis Vivar</Typography>
+        <Typography variant="body3" className="text-gray-500">
+          Built with Next.js and Tailwind CSS.
         </Typography>
       </div>
     </footer>

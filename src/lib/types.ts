@@ -1,16 +1,10 @@
-import type { StaticImageData } from 'next/image';
-
-export type TechDetails = {
-  logo: string | StaticImageData;
-  darkModeLogo?: string | StaticImageData;
+export type SkillGroup = {
   label: string;
-  url: string;
+  skills: string[];
 };
 
 export type ExperienceDetails = {
-  logo: string | StaticImageData;
-  darkModeLogo?: string | StaticImageData;
-  logoAlt: string;
+  company: string;
   position: string;
   currentlyWorkHere?: boolean;
   startDate: Date;
@@ -18,17 +12,33 @@ export type ExperienceDetails = {
   summary: string[];
 };
 
+export type ProjectStat = {
+  value: string;
+  label: string;
+};
+
+export type FeaturedProject = {
+  name: string;
+  tagline: string;
+  description: string;
+  stats: ProjectStat[];
+  technologies: string[];
+  liveUrl?: string;
+  codeUrl?: string;
+  codeLabel?: string;
+  caseStudyUrl?: string;
+  video: { src: string; poster: string };
+};
+
 export type ProjectDetails = {
   name: string;
   description: string;
-  url: string;
-  previewImage: string | StaticImageData;
   technologies: string[];
+  url: string;
+  year: string;
 };
 
-export type TestimonialDetails = {
-  personName: string;
-  personAvatar?: string | StaticImageData;
-  testimonial: string;
+export type Principle = {
   title: string;
+  description: string;
 };

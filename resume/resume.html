@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luis Vivar - Resume</title>
+<style>
+  @page { size: Letter; margin: 0.45in 0.55in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.33;
+    color: #1f2937;
+  }
+  a { color: inherit; text-decoration: none; }
+  header { padding-bottom: 9pt; border-bottom: 1.2pt solid #111827; }
+  h1 { font-size: 21pt; font-weight: 700; letter-spacing: -0.01em; color: #111827; }
+  .role { font-size: 10.5pt; font-weight: 500; color: #c2410c; margin-top: 1pt; }
+  .contact { margin-top: 5pt; color: #4b5563; }
+  .contact span + span::before { content: "·"; margin: 0 5pt; color: #9ca3af; }
+  .summary { margin-top: 9pt; }
+  h2 {
+    font-size: 8.2pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #c2410c; margin: 10pt 0 4pt;
+  }
+  .entry { margin-bottom: 5.5pt; }
+  .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .entry-title { font-weight: 700; color: #111827; }
+  .entry-title .org { font-weight: 400; color: #4b5563; }
+  .date { color: #4b5563; white-space: nowrap; font-size: 9pt; }
+  ul { margin: 2.5pt 0 0 12pt; }
+  li { margin-bottom: 1.2pt; padding-left: 2pt; }
+  li::marker { color: #9ca3af; }
+  .skills { display: grid; grid-template-columns: 92pt 1fr; row-gap: 2.5pt; }
+  .skills dt { font-weight: 700; color: #111827; }
+  .edu { display: flex; justify-content: space-between; margin-bottom: 2pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Luis Vivar</h1>
+  <div class="role">Software &amp; AI Engineer</div>
+  <div class="contact">
+    <span>Weston, FL</span>
+    <span><a href="mailto:info@luisvivar.com">info@luisvivar.com</a></span>
+    <span><a href="https://luisvivar.com">luisvivar.com</a></span>
+    <span><a href="https://linkedin.com/in/luisvivart">linkedin.com/in/luisvivart</a></span>
+    <span><a href="https://github.com/luisvivart">github.com/luisvivart</a></span>
+  </div>
+  <p class="summary">
+    Software and AI engineer with 8 years of shipping production software, the last four working directly with
+    federal agency clients. I build AI products end to end, from computer vision and voice to LLM integrations,
+    and I use AI coding agents to deliver faster while staying accountable for what ships. Targeting AI Product,
+    AI Application and Forward Deployed roles.
+  </p>
+</header>
+
+<h2>Experience</h2>
+
+<div class="entry">
+  <div class="entry-head">
+    <div class="entry-title">Technical Implementation Analyst <span class="org">· Juvare · Atlanta, GA</span></div>
+    <div class="date">Aug 2022 – Present</div>
+  </div>
+  <ul>
+    <li>Cut ticket turnaround from <b>3 days to half a day</b> with Claude Code and Juvare’s proprietary AI agent skills: it scaffolds each interface from the platform’s architecture and past builds, and I review its output and fix the data bindings and API connectors it gets wrong.</li>
+    <li>Built the WebEOC board U.S. Capitol Police command staff and field officers used live at the 2025 presidential inauguration to report and track each stage of the motorcade in real time.</li>
+    <li>Build front-end interfaces and REST integrations that give federal agencies self-service access to their databases, including ArcGIS integrations that sync data to maps in real time.</li>
+    <li>Meet with agency clients weekly to scope changes and new requirements; support their teams in person during activations and trainings.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="entry-head">
+    <div class="entry-title">Front End Developer (Contract) <span class="org">· The 3rd Eye · Miami, FL</span></div>
+    <div class="date">Oct 2021 – Dec 2022</div>
+  </div>
+  <ul>
+    <li>Set up analytics, conversion tracking and form-to-CRM integrations for healthcare clients’ campaigns, working with the marketing and engineering teams on how each fit the client’s stack.</li>
+    <li>Built HTML5 display ads with custom code in Google Web Designer, and managed clients’ CMS websites.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="entry-head">
+    <div class="entry-title">Software Developer <span class="org">· Dan Marino Foundation · Fort Lauderdale, FL</span></div>
+    <div class="date">Aug 2020 – Sep 2021</div>
+  </div>
+  <ul>
+    <li>Built the foundation’s WordPress donations portal with a payment gateway and client- and server-side validation, bringing in <b>$20,000 in donations</b>.</li>
+    <li>Automated campaign reporting from Google Analytics data, cleaned with SQL, into reports for upper management that contributed to a <b>20% increase in lead generation</b>.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="entry-head">
+    <div class="entry-title">Junior Developer <span class="org">· Grant Cardone Enterprises · Aventura, FL</span></div>
+    <div class="date">Aug 2018 – Aug 2020</div>
+  </div>
+  <ul>
+    <li>Built KPI dashboards on Salesforce CRM data that 30+ sales reps used to track their cold-calling results.</li>
+    <li>Extended them into client-facing dashboards for a white-labeled sales course, letting client managers track student completion.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+
+<div class="entry">
+  <div class="entry-head">
+    <div class="entry-title">Duel Tavern <span class="org">· Founder &amp; sole engineer · <a href="https://dueltavern.com">dueltavern.com</a></span></div>
+    <div class="date">Sep 2026 – Present</div>
+  </div>
+  <ul>
+    <li>Designed, built and run a live platform for playing card games remotely over webcam: React, Node.js/Socket.IO, peer-to-peer WebRTC video with a Cloudflare TURN relay, 2–4 players plus spectators, 5 languages.</li>
+    <li>Turned open-source YOLO detection and image-classification models into a FastAPI service (<a href="https://github.com/dueltavern/card-recognition">open source</a>) that identifies cards from live video, and added speech recognition that turns spoken plays into a shared game log.</li>
+    <li>Built with Claude Code under written agent guidelines and one hard rule, “players stay connected”, checked on every change; 150 commits in the first five weeks, shipped through staging with a changelog.</li>
+  </ul>
+</div>
+
+
+<h2>Skills</h2>
+<dl class="skills">
+  <dt>AI &amp; ML</dt>
+  <dd>LLM Integration, LangChain, LangGraph, Claude Code (Agent Skills, Project Rules) &amp; AI Coding Agents, Computer Vision (YOLO, OpenCV), Hugging Face Transformers, PyTorch, scikit-learn, Speech Interfaces</dd>
+  <dt>Engineering</dt>
+  <dd>Python, FastAPI, TypeScript, JavaScript, React, Next.js, Node.js, Socket.IO, WebRTC, REST APIs, SQL, XSL</dd>
+  <dt>Platforms &amp; tools</dt>
+  <dd>Cloudflare, ArcGIS, Git, Ollama, LM Studio, ComfyUI, R, Data Visualization</dd>
+</dl>
+
+<h2>Education</h2>
+<div class="edu"><div><b>M.S. Data Science</b> · University of Colorado Boulder</div><div class="date">2022 – 2024</div></div>
+<div class="edu"><div><b>B.A. Data Visualization</b> · IGAD Universitario</div><div class="date">2011 – 2015</div></div>
+</body>
+</html>

@@ -1,95 +1,76 @@
 'use client';
 
 import { useState } from 'react';
-import { Copy, Mail, Phone } from 'lucide-react';
-// import Link from 'next/link';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 
-import SocialIcons from '@/components/data-display/social-icons';
-import Tag from '@/components/data-display/tag';
-import IconButton from '@/components/general/icon-button';
 import Typography from '@/components/general/typography';
 import Container from '@/components/layout/container';
-import useWindowSize from '@/hooks/use-window-size';
+import SectionHeading from '@/components/layout/section-heading';
+import { EMAIL, EXTERNAL_LINKS, RESUME_URL } from '@/lib/data';
 import { copyTextToClipboard } from '@/lib/utils';
 
-let email = 'info@luisvivar.com';
-let phone = '+1 9546432889';
-
-type CopyValue = 'email' | 'phone';
-
 const ContactSection = () => {
-  const { width } = useWindowSize();
-  const [isCopied, setIsCopied] = useState(false);
-  const [copiedValueType, setCopiedValueType] = useState<CopyValue | null>(
-    null
-  );
+  const [copied, setCopied] = useState(false);
 
-  const handleCopyClick = async (text: string, type: CopyValue) => {
+  const handleCopy = async () => {
     try {
-      await copyTextToClipboard(text);
-      setIsCopied(true);
-      setCopiedValueType(type);
-      let timoutId: any = setTimeout(() => {
-        setIsCopied(false);
-        setCopiedValueType(null);
-        clearTimeout(timoutId);
-      }, 1500);
-    } catch (error) {
-      setIsCopied(false);
-      setCopiedValueType(null);
-      alert('Unable to copy!');
+      await copyTextToClipboard(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
     }
   };
 
-  return (
-    <Container id="contact">
-      <div className="flex flex-col items-center gap-4">
-        <div className="self-center">
-          <Tag label="Get in touch" />
-        </div>
-        <Typography variant="subtitle" className="max-w-xl text-center">
-          What’s next? Feel free to reach out to me if you are looking for a
-          Machine Learning or Software Engineer, have a query, or simply want to connect.
-        </Typography>
-      </div>
+  const links = [
+    { label: 'LinkedIn', href: EXTERNAL_LINKS.LINKEDIN },
+    { label: 'GitHub', href: EXTERNAL_LINKS.GITHUB },
+    { label: 'Resume (PDF)', href: RESUME_URL },
+  ];
 
-      <div className="flex flex-col items-center gap-6 md:gap-12">
-        <div className="flex flex-col items-center md:gap-4">
-          <div className="flex items-center gap-4 md:gap-5">
-            <Mail className="h-6 w-6 md:h-8 md:w-8" />
-            {/* <Link href={`mailto:${email}`}> */}
-            <Typography variant="h2">{email}</Typography>
-            {/* </Link> */}
-            <IconButton
-              size={width && width < 768 ? 'md' : 'lg'}
-              onClick={() => handleCopyClick(email, 'email')}
-              showTooltip={isCopied && copiedValueType === 'email'}
-              tooltipText="Copied!"
-            >
-              <Copy />
-            </IconButton>
-          </div>
-          <div className="flex items-center gap-4 md:gap-5">
-            <Phone className="h-6 w-6 md:h-8 md:w-8" />
-            {/* <Link href={`tel:${phone.replace(' ', '')}`}> */}
-            <Typography variant="h2">{phone}</Typography>
-            {/* </Link> */}
-            <IconButton
-              size={width && width < 768 ? 'md' : 'lg'}
-              onClick={() => handleCopyClick(phone.replace(' ', ''), 'phone')}
-              showTooltip={isCopied && copiedValueType === 'phone'}
-              tooltipText="Copied!"
-            >
-              <Copy />
-            </IconButton>
-          </div>
+  return (
+    <Container id="contact" className="bg-gray-50">
+      <SectionHeading index="04" label="Contact" title="Building something with AI? Let’s talk." />
+
+      <div className="flex flex-col gap-10">
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${EMAIL}`}
+            className="break-all font-serif text-3xl text-gray-900 underline decoration-accent decoration-2 underline-offset-8 transition-colors hover:text-accent md:text-6xl"
+          >
+            {EMAIL}
+          </a>
+          <button
+            type="button"
+            onClick={handleCopy}
+            aria-label="Copy email address"
+            className="rounded-full p-3 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
+          >
+            {copied ? <Check className="h-5 w-5 text-emerald-500" /> : <Copy className="h-5 w-5" />}
+          </button>
+          <span aria-live="polite" className="text-sm text-gray-500">
+            {copied ? 'Copied' : ''}
+          </span>
         </div>
-        <div className="flex flex-col items-center gap-2">
-          <Typography className="text-center">
-            You may also find me on these platforms!
-          </Typography>
-          <SocialIcons />
+
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-gray-900 transition-colors hover:text-accent"
+            >
+              {link.label}
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          ))}
         </div>
+
+        <Typography variant="body3" className="text-gray-500">
+          Based in Florida, USA. Open to remote, hybrid and on-site roles.
+        </Typography>
       </div>
     </Container>
   );

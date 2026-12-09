@@ -1,59 +1,80 @@
 import Image from 'next/image';
-import { MapPin } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
 import LuisHeadshot from '/public/images/luis-headshot.jpeg';
 import SocialIcons from '@/components/data-display/social-icons';
 import Typography from '@/components/general/typography';
 import Container from '@/components/layout/container';
+import { RESUME_URL } from '@/lib/data';
 
 const HeroSection = () => {
   return (
-    <Container id="hero">
-      <div className="flex flex-col gap-12 md:flex-row">
-        {/* Image */}
-        <div className="flex items-center justify-center md:order-last md:flex-grow md:justify-end">
-          <div className="relative h-[300px] w-[280px] md:h-[360px] md:w-[320px]">
-            <Image
-              src={LuisHeadshot}
-              alt="Headshot of Luis"
-              className="absolute z-10 h-[280px] w-[240px] border-8 border-gray max-md:left-5 md:left-0 md:top-0 md:h-[320px] md:w-[280px]"
-              style={{ objectFit: 'cover' }}
-            ></Image>
-            <div className="absolute h-[280px] w-[280px] border-8 border-transparent bg-gray-200 max-md:top-5 md:bottom-0 md:right-0 md:h-[320px] md:w-[280px]"></div>
+    <Container id="hero" className="pb-12 pt-16 md:pb-16 md:pt-24 2xl:pt-32">
+      <div className="flex flex-col gap-10 md:gap-12">
+        <div className="flex items-center gap-4">
+          <Image
+            src={LuisHeadshot}
+            alt="Luis Vivar"
+            className="h-14 w-14 rounded-full object-cover"
+            priority
+          />
+          <div className="flex flex-col gap-1">
+            <Typography className="font-medium text-gray-900">
+              Luis Vivar · AI Engineer
+            </Typography>
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+              </span>
+              <Typography variant="body3">
+                Open to AI Product, AI Application &amp; Forward Deployed roles
+              </Typography>
+            </div>
           </div>
         </div>
 
-        {/* Content */}
-        <div className="flex max-w-3xl flex-grow flex-col justify-center gap-8 md:order-first md:items-start md:justify-center 2xl:gap-12">
-          <div className="flex flex-col gap-2">
-            <Typography variant="h1">
-              Hi, I&apos;m Luis{' '}
-              <span className="inline-block animate-waving-hand">👋</span>
-            </Typography>
-            <Typography>
-              I&apos;m a skilled professional with 7 years of experience in Software Engineering 
-              and a strong foundation in Data Science and Machine Learning. 
-              Proficient in developing scalable, data-driven solutions and optimizing workflows through predictive modeling, 
-              algorithms, and advanced analytics. Passionate about leveraging technology to derive actionable insights and deliver impactful results.
-            </Typography>
-          </div>
-          <div className="flex flex-col gap-2">
-            <div className="flex gap-2">
-              <MapPin className="stroke-gray-600" />
-              <Typography>Florida, USA</Typography>
-            </div>
+        <Typography variant="display" className="max-w-5xl">
+          I build AI products{' '}
+          <em className="italic text-accent">people actually use.</em>
+        </Typography>
 
-            {/* <div className="flex items-center gap-2">
-              <div className="flex h-6 w-6 items-center justify-center">
-                <span className="relative flex h-3 w-3">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500"></span>
-                </span>
-              </div>
-              <Typography>Available for new projects</Typography>
-            </div> */}
+        <Typography variant="body1" className="max-w-2xl md:text-xl md:leading-relaxed">
+          Software and AI engineer with eight years of shipping production
+          software. I take computer vision, voice and LLM features from idea
+          to production, and I use AI coding agents to build fast without
+          losing control of the system. Most recently, I built{' '}
+          <a
+            href="https://dueltavern.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-gray-900 underline decoration-accent decoration-2 underline-offset-4"
+          >
+            Duel Tavern
+          </a>
+          .
+        </Typography>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="#work"
+            className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 font-medium text-gray-50 transition-colors hover:bg-gray-700"
+          >
+            See the work
+            <ArrowDown className="h-4 w-4" />
+          </a>
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 font-medium text-gray-900 transition-colors hover:border-gray-900"
+          >
+            Resume (PDF)
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+          <div className="ml-1">
+            <SocialIcons />
           </div>
-          <SocialIcons />
         </div>
       </div>
     </Container>

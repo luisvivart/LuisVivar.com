@@ -1,5 +1,5 @@
 import Script from 'next/script';
-import { Inter } from 'next/font/google';
+import { Inter, Instrument_Serif } from 'next/font/google';
 import { Metadata } from 'next';
 
 import './globals.css';
@@ -7,38 +7,36 @@ import Header from '@/components/layout/header';
 import { Providers } from '@/lib/providers';
 import Footer from '@/components/layout/footer';
 
-const inter = Inter({ subsets: ['latin'] });
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const serif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+});
 
-const title = 'Luis Vivar | Machine Learning Engineer';
-const description = 'An AI / ML Engineer.';
-const url = 'http://luisvivar.com';
+const title = 'Luis Vivar | AI Engineer';
+const description =
+  'Luis Vivar builds AI products people use: computer vision, voice and LLM features, shipped to production. Most recently: Duel Tavern.';
+const url = 'https://luisvivar.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
   title,
   description,
   keywords: [
-    'AI Enrgineer',
-    'Artificial Intelligence',
-    'Machine Learning',
-    'Deep Learning',
-    'Data Science',
+    'AI Engineer',
+    'AI Product Engineer',
+    'AI Application Engineer',
+    'Forward Deployed Engineer',
+    'LLM',
     'Computer Vision',
-    'NLP',
+    'Machine Learning',
+    'Full-Stack Engineer',
     'Python',
-    'TensorFlow',
-    'PyTorch',
-    'Keras',
-    'Scikit-Learn',
-    'Data Analysis',
-    'Data Visualization',
-    'Big Data',
-    'Data Engineer',
-    'AI Researcher',
-    'Machine Learning Engineer',
-    'Data Scientist',
-    'Software Engineer',
-    'Front End Developer',
+    'TypeScript',
+    'React',
+    'Next.js',
   ],
   creator: 'Luis Vivar',
   themeColor: [
@@ -97,7 +95,7 @@ export default function RootLayout({
           </Script>
         </head>
       ) : null}
-      <body className={`${inter.className} bg-gray text-gray-600 antialiased`}>
+      <body className={`${sans.variable} ${serif.variable} bg-gray font-sans text-gray-600 antialiased`}>
         <Providers>
           <Header />
           <main className="flex min-h-screen w-full flex-col">{children}</main>

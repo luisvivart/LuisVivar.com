@@ -1,250 +1,183 @@
-import { Github, Instagram, Linkedin } from 'lucide-react';
-
-// SKILLS
-import LogoJavascript from '/public/images/logos/icon-javascript.svg';
-import LogoTypescript from '/public/images/logos/icon-typescript.svg';
-import LogoReact from '/public/images/logos/icon-react.svg';
-import LogoNextjs from '/public/images/logos/icon-nextjs.svg';
-import LogoPython from '/public/images/logos/logo-python.png';
-import LogoR from '/public/images/logos/logo-r.png';
-import LogoSQL from '/public/images/logos/logo-sql.png';
-import LogoSass from '/public/images/logos/icon-sass.svg';
-import LogoTailwindcss from '/public/images/logos/icon-tailwindcss.svg';
-import LogoOllama from '/public/images/logos/icon-ollama.png';
-import LogoLMStudio from '/public/images/logos/icon-lm-studio.jpg';
-import LogoComfyUI from '/public/images/logos/icon-comfyUI.webp';
-import LogoGit from '/public/images/logos/icon-git.svg';
-
-// EXPERIENCE
-import LogoJuvare from '/public/images/logos/logo-juvare.png';
-import LogoJuvareDark from '/public/images/logos/logo-juvare-dark.svg';
-import LogoThe3rdEye from '/public/images/logos/logo-the3rdeye.png';
-import LogoDanMarinoFoundation from '/public/images/logos/logo-danmarino.png';
-import LogoCardoneEnterprises from '/public/images/logos/logo-cardone-enterprises.png';
-
-// PROJECTS
-import ProjectSpaceX from '/public/images/logos/logo-spacex.svg';
-
-// TESTIMONIALS
-// import AvatarKrisztian from '/public/images/avatar-krisztian.png';
-// import AvatarEugen from '/public/images/avatar-eugen.png';
-// import AvatarDummy from '/public/images/avatar-dummy.svg';
+import { Github, Linkedin } from 'lucide-react';
 
 import {
   ExperienceDetails,
+  FeaturedProject,
+  Principle,
   ProjectDetails,
-  TechDetails,
-  // TestimonialDetails,
+  SkillGroup,
 } from '@/lib/types';
 
-export const EXTERNAL_LINKS = {  
+export const RESUME_URL = '/files/Luis Vivar - Resume.pdf';
+export const EMAIL = 'info@luisvivar.com';
+
+export const EXTERNAL_LINKS = {
   LINKEDIN: 'https://linkedin.com/in/luisvivart',
   GITHUB: 'https://github.com/luisvivart',
-  INSTAGRAM: 'https://instagram.com/luisvivart',
 };
 
 export const NAV_LINKS = [
-  {
-    label: 'About',
-    href: '#about',
-  },
-  {
-    label: 'Experience',
-    href: '#experience',
-  },
-  {
-    label: 'Projects',
-    href: '#projects',
-  },
-  // {
-  //   label: 'Testimonials',
-  //   href: '#testimonials',
-  // },
-  {
-    label: 'Contact',
-    href: '#contact',
-  },
+  { label: 'Work', href: '/#work' },
+  { label: 'Approach', href: '/#approach' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export const SOCIAL_LINKS = [
-  {
-    icon: Linkedin,
-    url: 'https://linkedin.com/in/luisvivart',
-  },
-  {
-    icon: Github,
-    url: 'https://github.com/luisvivart',
-  },
-  {
-    icon: Instagram,
-    url: 'https://instagram.com/luisvivart',
-  }
+  { icon: Linkedin, label: 'LinkedIn', url: EXTERNAL_LINKS.LINKEDIN },
+  { icon: Github, label: 'GitHub', url: EXTERNAL_LINKS.GITHUB },
 ];
 
-export const TECHNOLOGIES: TechDetails[] = [
+export const FEATURED_PROJECT: FeaturedProject = {
+  name: 'Duel Tavern',
+  tagline: 'Play card games over webcam, with your real cards recognized by camera and by voice.',
+  description:
+    'A live product I designed, built and run alone. Players sit at a virtual table, their cameras show their real boards, and the app identifies cards from the video feed and from what players say, then keeps a shared game log and board state for everyone at the table. I built it by directing AI coding agents within an architecture and rules I set.',
+  stats: [
+    { value: 'Solo', label: 'Product, design, engineering and operations' },
+    { value: '150', label: 'Commits in the first five weeks' },
+    { value: '5', label: 'Languages, for the UI and voice recognition' },
+    { value: '2–4', label: 'Players per table, plus spectators' },
+  ],
+  technologies: [
+    'React',
+    'Node.js',
+    'Socket.IO',
+    'WebRTC',
+    'Python',
+    'FastAPI',
+    'YOLO',
+    'Hugging Face',
+    'Cloudflare',
+    'Claude Code',
+  ],
+  liveUrl: 'https://dueltavern.com',
+  codeUrl: 'https://github.com/dueltavern/card-recognition',
+  codeLabel: 'Card recognition code',
+  caseStudyUrl: '/work/duel-tavern',
+  video: {
+    src: '/projects/duel-tavern/card-scan.mp4',
+    poster: '/projects/duel-tavern/card-scan-poster.webp',
+  },
+};
+
+export const PROJECTS: ProjectDetails[] = [
   {
-    label: 'Python',
-    logo: LogoPython,
-    url: 'https://www.python.org/',
+    name: 'SpaceX launch outcome prediction',
+    description:
+      'IBM data science capstone: collected and scraped SpaceX launch data, explored it with SQL and maps, trained models to predict landing success, and built an interactive dashboard of launch sites and payloads.',
+    technologies: ['Python', 'scikit-learn', 'pandas', 'SQL', 'Folium', 'Dash'],
+    url: 'https://github.com/luisvivart/SpaceX-Mission-Success-Analysis',
+    year: '2024',
+  },
+];
+
+export const PRINCIPLES: Principle[] = [
+  {
+    title: 'Invariants before features',
+    description:
+      'On Duel Tavern, one rule outranks everything: players stay connected. Every change, mine or an agent’s, is checked against whether it could drop someone from a table.',
   },
   {
-    label: 'R',
-    logo: LogoR,
-    url: 'https://www.r-project.org/',
+    title: 'Agents get a brief, not a wish',
+    description:
+      'I write rules for every project, at work and on Duel Tavern. On Duel Tavern they give coding agents a role for each task (UX designer, QA, refactorer), the product’s voice and the code style, so what they produce fits the product.',
   },
   {
-    label: 'SQL',
-    logo: LogoSQL,
-    url: '',
+    title: 'I own the architecture',
+    description:
+      'I set the system’s boundaries: peer-to-peer video, a Node server for shared state, a separate Python service for vision. Agents work inside those boundaries, and I review what they ship.',
   },
   {
-    label: 'Ollama',
-    logo: LogoOllama,
-    url: 'https://ollama.com/',
-  },
-  {
-    label: 'LM Studio',
-    logo: LogoLMStudio,
-    url: 'https://lmstudio.ai/',
-  },
-  {
-    label: 'Javascript',
-    logo: LogoJavascript,
-    url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
-  },
-  {
-    label: 'Typescript',
-    logo: LogoTypescript,
-    url: 'https://www.typescriptlang.org/',
-  },
-  {
-    label: 'React',
-    logo: LogoReact,
-    url: 'https://react.dev/',
-  },
-  {
-    label: 'Next.js',
-    logo: LogoNextjs,
-    url: 'https://nextjs.org/',
-  },
-  {
-    label: 'Sass/Scss',
-    logo: LogoSass,
-    url: 'https://sass-lang.com/',
-  },
-  {
-    label: 'Tailwindcss',
-    logo: LogoTailwindcss,
-    url: 'https://tailwindcss.com/',
-  },
-  {
-    label: 'Git',
-    logo: LogoGit,
-    url: 'https://git-scm.com/',
-  },
-  {
-    label: 'ComfyUI',
-    logo: LogoComfyUI,
-    url: 'https://www.comfy.org/',
+    title: 'Staging before users',
+    description:
+      'Changes run on a staging environment before they reach players, and notable ones are recorded in a changelog. Moving fast with AI only works if production stays boring.',
   },
 ];
 
 export const EXPERIENCES: ExperienceDetails[] = [
   {
-    logo: LogoJuvare,
-    darkModeLogo: LogoJuvareDark,
-    logoAlt: 'Juvare logo',
-    position: 'Software Engineer, Front End',
-    startDate: new Date(2022, 8),
+    company: 'Juvare',
+    position: 'Technical Implementation Analyst',
+    startDate: new Date(2022, 7),
     currentlyWorkHere: true,
     summary: [
-      'Handle relational and non-relational databases in SQL Server data.',
-      'Leverage company fine-tuned LLMs to improve performance and decision-making processes.',
-      'Develop web apps and interfaces for federal agencies to handle their databases.',
-      'Collaborate with data teams to structure and query large datasets for optimized reporting.',
-      'Integrate rest APIs to optimize data exchange between internal and client systems.'
+      'Cut ticket turnaround from 3 days to half a day with Claude Code and Juvare’s proprietary AI agent skills: it scaffolds each interface from the platform’s architecture and past builds, and I review its output and fix the data bindings and API connectors it gets wrong.',
+      'Built the WebEOC board U.S. Capitol Police command staff and field officers used live at the 2025 presidential inauguration to report and track each stage of the motorcade in real time.',
+      'Build front-end interfaces and REST integrations that give federal agencies self-service access to their databases, including ArcGIS integrations that sync data to maps in real time.',
+      'Meet with agency clients weekly to scope changes and new requirements, and support their teams in person during activations and trainings.',
     ],
   },
   {
-    logo: LogoThe3rdEye,
-    // darkModeLogo: LogoThe3rdEyeLight,
-    logoAlt: 'The 3rd Eye logo',
-    position: 'Software Engineer',
-    startDate: new Date(2021, 10),
-    endDate: new Date(2022, 12),
+    company: 'The 3rd Eye',
+    position: 'Front End Developer (Contract)',
+    startDate: new Date(2021, 9),
+    endDate: new Date(2022, 11),
     summary: [
-      'Developed web apps to enhance marketing and visibility for clients in the healthcare industry.',
-      'Optimized performance, reducing page load times by 23%.',
-      'Conducted cross-browser testing to ensure compatibility and accessibility.'
+      'Set up analytics, conversion tracking and form-to-CRM integrations for healthcare clients’ campaigns, working with the marketing and engineering teams on how each fit the client’s stack.',
+      'Built HTML5 display ads with custom code in Google Web Designer, and managed clients’ CMS websites.',
     ],
   },
   {
-    logo: LogoDanMarinoFoundation,
-    // darkModeLogo: LogoDanMarinoFoundationLight,
-    logoAlt: 'Dan Marino Foundation logo',
+    company: 'Dan Marino Foundation',
     position: 'Software Developer',
-    startDate: new Date(2020, 8),
-    endDate: new Date(2021, 9),
+    startDate: new Date(2020, 7),
+    endDate: new Date(2021, 8),
     summary: [
-      'Deployed a secure donations portal with data validation, improving transaction efficiency by 78%.',
-      'Leveraged web analytics tools to track user behavior and optimize retention on the main website by 24%.'
+      'Built the foundation’s WordPress donations portal with a payment gateway and client- and server-side validation, bringing in $20,000 in donations.',
+      'Automated campaign reporting from Google Analytics data, cleaned with SQL, into reports for upper management that contributed to a 20% increase in lead generation.',
     ],
   },
   {
-    logo: LogoCardoneEnterprises,
-    logoAlt: 'Cardone Enterprises logo',
+    company: 'Grant Cardone Enterprises',
     position: 'Junior Developer',
-    startDate: new Date(2020, 8),
-    endDate: new Date(2018, 8),
+    startDate: new Date(2018, 7),
+    endDate: new Date(2020, 7),
     summary: [
-      'Deployed secure donations portals with data validation, improving transaction efficiency by 78%.',
-      'Leveraged web analytics tools to track user behavior and optimize retention on the main website by 24%.'
+      'Built KPI dashboards on Salesforce CRM data that 30+ sales reps used to track their cold-calling results.',
+      'Extended them into client-facing dashboards for a white-labeled sales course, letting client managers track student completion.',
     ],
   },
 ];
 
-export const PROJECTS: ProjectDetails[] = [
+export const EDUCATION = ['M.S. Data Science', 'B.A. Data Visualization'];
+
+export const SKILL_GROUPS: SkillGroup[] = [
   {
-    name: 'SpaceX Mission Outcome Analysis and Prediction',
-    // subtitle: 'IBM - Applied Data Science Capstone Project',
-    description: 
-      'Analyzed SpaceX launch data to determine key factors influencing mission success rates. Preprocessed raw data to prepare for analysis. Conducted exploratory data analysis (EDA) to uncover insights about launch trends, success rates by location, and payload impacts. Designed and implemented machine learning models to predict launch success probabilities. Developed an interactive dashboard for analysis visualization. Applied clustering technique to categorize launch sites based on performance metrics and business potential.',
-    url: 'https://github.com/luisvivart/SpaceX-Mission-Success-Analysis',
-    previewImage: ProjectSpaceX,
-    technologies: [
-      'Python',
-      'Pandas',
-      'Numpy',
-      'Web Scraping',
-      'Exploratory Data Analysis',
-      'Sci-Kit Learn',
-      'SQL',
-      'Machine Learning',
-      'Data Visualization',
+    label: 'AI & ML',
+    skills: [
+      'LLM Integration',
+      'LangChain & LangGraph',
+      'Computer Vision (YOLO, OpenCV)',
+      'Hugging Face Transformers',
+      'PyTorch',
+      'Speech Interfaces',
+      'Local Models (Ollama, LM Studio, ComfyUI)',
+      'scikit-learn',
+    ],
+  },
+  {
+    label: 'Engineering',
+    skills: [
+      'TypeScript',
+      'React & Next.js',
+      'Node.js',
+      'Python & FastAPI',
+      'WebRTC & Socket.IO',
+      'REST APIs',
+      'SQL & XSL',
+      'ArcGIS Integrations',
+    ],
+  },
+  {
+    label: 'Workflow',
+    skills: [
+      'Claude Code: Agent Skills & Project Rules',
+      'AI Coding Agents',
+      'Cloudflare',
+      'Git',
+      'Staging & Release',
+      'R & Data Visualization',
     ],
   },
 ];
-
-// export const TESTIMONIALS: TestimonialDetails[] = [
-//   {
-//     personName: 'Krisztian Gyuris',
-//     personAvatar: AvatarKrisztian,
-//     title: 'Founder - inboxgenie.io',
-//     testimonial:
-//       'Job well done! I am really impressed. He is very very good at what he does:) I would recommend Luis and will rehire in the future for Frontend development.',
-//   },
-//   {
-//     personName: 'Eugen Esanu',
-//     personAvatar: AvatarEugen,
-//     title: 'Founder - shosho.design',
-//     testimonial:
-//       'Great guy, highly recommended for any COMPLEX front-end development job! His skills are top-notch and he will be an amazing addition to any team.',
-//   },
-//   {
-//     personName: 'Joe Matkin',
-//     personAvatar: AvatarDummy,
-//     title: 'Freelancer',
-//     testimonial:
-//       'Luis was extremely easy and pleasant to work with and he truly cares about the project being a success. Luis has a high level of knowledge and was able to work on my MERN stack application without any issues.',
-//   },
-// ];

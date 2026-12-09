@@ -8,7 +8,12 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'ui-serif', 'Georgia', 'serif'],
+      },
       colors: {
+        accent: 'rgb(var(--app-accent) / <alpha-value>)',
         gray: {
           DEFAULT: 'rgb(var(--app-gray-default) / <alpha-value>)',
           50: 'rgb(var(--app-gray-50) / <alpha-value>)',

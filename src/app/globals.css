@@ -16,6 +16,7 @@
   --app-gray-800: 31 41 55;
   --app-gray-900: 17 24 39;
   --app-gray-950: 3 7 18;
+  --app-accent: 234 88 12;
 }
 
 .dark {
@@ -31,4 +32,9 @@
   --app-gray-800: 243 244 246;
   --app-gray-900: 249 250 251;
   --app-gray-950: 255 255 255;
+  --app-accent: 251 146 60;
+}
+
+::selection {
+  background: rgb(var(--app-accent) / 0.25);
 }

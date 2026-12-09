@@ -1,15 +1,19 @@
-'use client';
-
 import { SOCIAL_LINKS } from '@/lib/data';
-import IconButton from '@/components/general/icon-button';
 
 const SocialIcons = () => {
   return (
     <div className="flex gap-1">
-      {SOCIAL_LINKS.map((socialLink, index) => (
-        <IconButton key={index} onClick={() => window.open(socialLink.url, '_blank')} >
-          <socialLink.icon />
-        </IconButton>
+      {SOCIAL_LINKS.map(({ icon: Icon, label, url }) => (
+        <a
+          key={label}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          className="rounded-full p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+        >
+          <Icon className="h-5 w-5" />
+        </a>
       ))}
     </div>
   );

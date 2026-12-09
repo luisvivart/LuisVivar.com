@@ -1,11 +1,12 @@
-'use client';
-
 import Button from '@/components/general/button';
+import { RESUME_URL } from '@/lib/data';
 
 const DownloadCV = () => {
   return (
-    <Button onClick={() => window?.open('/files/Luis E. Vivar - AI ML Engineer.pdf', '_blank')}>
-      Download CV
+    <Button asChild className="rounded-full px-5">
+      <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+        Resume
+      </a>
     </Button>
   );
 };
